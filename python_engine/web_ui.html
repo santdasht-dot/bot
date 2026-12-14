@@ -5841,7 +5841,7 @@
     setInterval(updateClocks, 1000);
     loadChart(false);
     connectBtcStream();
-    setInterval(() => pollLiveTick(), 5000);
+    setInterval(() => pollLiveTick(), 3000);
     setInterval(() => fetchLiveNews(false), 90000);
     setInterval(() => {
       if (document.getElementById("chk-auto-refresh").checked) loadChart(true);
