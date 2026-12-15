@@ -4647,9 +4647,18 @@
       document.getElementById("tv-spread").textContent = spread < 0.01 ? spread.toFixed(4) : spread.toFixed(2);
     }
 
+    let gapRefreshBusy = false;
     function applyLiveBar(bar, sourceText) {
       if (replayActive || !bar || !lastData || (lastData.symbol !== curSymbol && lastData.ticker !== curSymbol) || lastData.tf !== curTf) return;
       if (bar.time < lastSeriesBarTime) return;
+      const stepSec = TF_SECONDS[curTf] || 900;
+      if (lastSeriesBarTime > 0 && (bar.time - lastSeriesBarTime) > stepSec * 1.5) {
+        if (!gapRefreshBusy) {
+          gapRefreshBusy = true;
+          loadChart(false).finally(() => { gapRefreshBusy = false; });
+        }
+        return;
+      }
       lastSeriesBarTime = Math.max(lastSeriesBarTime, bar.time);
       if (candleSeries) candleSeries.update(toSeriesBar(bar));
       if (volSeries) {
