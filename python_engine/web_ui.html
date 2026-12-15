@@ -881,6 +881,16 @@
       background: #089981;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     }
+    @media (max-width: 768px) {
+      .topbar { flex-wrap: nowrap !important; overflow-x: auto !important; gap: 4px !important; padding: 4px 6px !important; -webkit-overflow-scrolling: touch; }
+      .topbar > * { flex-shrink: 0 !important; }
+      .tv-left-bar, .tv-right-rail { display: none !important; }
+      .tv-ind-chips, #tv-ind-chips { display: none !important; }
+      .tv-trade-row, .tv-quick-trade { transform: scale(0.82); transform-origin: top left; }
+      .chart-area { min-height: 58vh !important; }
+      .tester-wrap { max-height: 150px !important; }
+      .sidebar { position: fixed !important; right: 0; top: 44px; bottom: 0; width: 86vw !important; max-width: 340px; z-index: 90; }
+    }
   </style>
 </head>
 <body>
