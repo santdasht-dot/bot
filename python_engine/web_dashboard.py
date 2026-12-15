@@ -364,11 +364,13 @@ def build_chart_payload(
                     ).start()
                     return cached_copy
 
-    # Instant disk-cache first serve when memory cache is cold, then refresh live in background
+    # Instant disk-cache first serve only if reasonably fresh; otherwise fetch live immediately
     if use_live and not force_refresh:
         try:
             disk_candles = load_candles(_safe_cache_name(spec.key, tf))
-            if disk_candles:
+            step_sec = tf_sec if "tf_sec" in locals() else 3600
+            is_fresh = bool(disk_candles) and (now - disk_candles[-1].timestamp) <= max(7200, step_sec * 3)
+            if is_fresh:
                 threading.Thread(
                     target=_trigger_swr_refresh,
                     args=(symbol, tf, strict_weinstein, cache_key),

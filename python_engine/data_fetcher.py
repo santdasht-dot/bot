@@ -40,9 +40,13 @@ def fetch_binance_klines(
     total_bars: int = 1500,
 ) -> list[Candle]:
     """Fetch paginated historical klines from Binance public spot API."""
-    url = "https://api.binance.com/api/v3/klines"
+    urls = [
+        "https://data-api.binance.vision/api/v3/klines",
+        "https://api.binance.com/api/v3/klines",
+    ]
     candles: list[Candle] = []
     end_time: int | None = None
+    active_url = urls[0]
 
     while len(candles) < total_bars:
         limit = min(1000, total_bars - len(candles))
@@ -54,8 +58,16 @@ def fetch_binance_klines(
         if end_time is not None:
             params["endTime"] = end_time
 
-        resp = _SHARED_CLIENT.get(url, params=params)
-        resp.raise_for_status()
+        try:
+            resp = _SHARED_CLIENT.get(active_url, params=params)
+            resp.raise_for_status()
+        except Exception:
+            if active_url == urls[0]:
+                active_url = urls[1]
+                resp = _SHARED_CLIENT.get(active_url, params=params)
+                resp.raise_for_status()
+            else:
+                raise
         rows = resp.json()
         if not rows:
             break
