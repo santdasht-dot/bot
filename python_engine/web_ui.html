@@ -4750,7 +4750,7 @@
         const symSnap = curSymbol;
         const wsSym = ((lastData && lastData.ticker) || (curSymbol === "BTC" ? "BTCUSDT" : curSymbol)).toLowerCase();
         const streamTf = curTf;
-        btcWs = new WebSocket(`wss://stream.binance.com:9443/ws/${wsSym}@kline_${streamTf}`);
+        btcWs = new WebSocket(`wss://data-stream.binance.vision/ws/${wsSym}@kline_${streamTf}`);
         btcWs.onmessage = (ev) => {
           const msg = JSON.parse(ev.data);
           if (!msg.k || curTf !== streamTf || curSymbol !== symSnap || (lastData && lastData.feed_type !== "binance")) return;
@@ -5860,7 +5860,7 @@
     setInterval(updateClocks, 1000);
     loadChart(false);
     connectBtcStream();
-    setInterval(() => pollLiveTick(), 3000);
+    setInterval(() => pollLiveTick(), 1000);
     setInterval(() => fetchLiveNews(false), 90000);
     setInterval(() => {
       if (document.getElementById("chk-auto-refresh").checked) loadChart(true);
