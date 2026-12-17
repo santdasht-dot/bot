@@ -4901,7 +4901,7 @@
       document.getElementById("sh-sess").textContent = h.session;
       if (h.last_signal) {
         const s = h.last_signal;
-        const adm = h.admin && h.admin.score ? ` · ADM ${h.admin.score}` : "";
+        const adm = h.admin && h.admin.score ? ` · ADM ${h.admin.score} (${h.admin.risk_mult || 1}x)` : "";
         const stTag = s.status && s.status !== "OPEN" ? ` [${s.status}]` : "";
         const sigTxt = `${s.direction === 1 ? "BUY" : "SELL"} ${s.setup} (${s.score}${adm})${stTag}`;
         const sigCls = s.is_open === false ? "warn" : (s.direction === 1 ? "pos" : "neg");

@@ -138,11 +138,20 @@ def evaluate_admin_verdict(
         admin_score = p_tech + p_vol + p_candle + p_pat + p_news
         approved = (len(veto_reasons) == 0) and (admin_score >= min_admin_score)
 
+        # HedgeAgents-style dynamic risk multiplier (0.5x defensive, 1.0x standard, 1.5x A+ conviction)
+        if admin_score >= 88 and rvol >= 1.20 and not (is_recent and news_risk):
+            risk_mult = 1.5
+        elif admin_score < 76 or (is_recent and news_risk) or sig.chop > 52.0:
+            risk_mult = 0.5
+        else:
+            risk_mult = 1.0
+
         verdict = {
             "status": "APPROVED" if approved else "VETOED",
             "direction": d,
             "setup": sig.setup_type,
             "score": admin_score,
+            "risk_mult": risk_mult,
             "pillars": {
                 "technicals": p_tech,
                 "volume": p_vol,
